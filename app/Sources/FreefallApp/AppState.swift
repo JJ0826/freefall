@@ -1366,7 +1366,7 @@ final class AppState: ObservableObject {
         if error.contains("no Gemini API key") {
             return uiText("Live needs a Gemini API key. Add it in Settings → Models.")
         }
-        if error.contains("no OpenAI API key") {
+        if error.range(of: "no OpenAI API key", options: .caseInsensitive) != nil {
             return uiText("Live needs an OpenAI API key. Add it in Settings → Models.")
         }
         return uiText("Live stopped. Check your connection and model settings.")
